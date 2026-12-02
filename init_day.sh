@@ -69,4 +69,4 @@ echo "$cabal_template" >> advent-of-code.cabal &&
 echo "Initialized $name" &&
 echo "Started $1 at `date`" >> LOG
 cabal run $name &>/dev/null &
-vim "$name/Main.hs"
+nvim "$name/Main.hs"
