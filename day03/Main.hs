@@ -5,12 +5,12 @@ import qualified Data.Set as S
 
 main :: IO ()
 main = do
-    putStrLn $ "-- Solving day03 --"
+    putStrLn "-- Solving day03 --"
     input <- AOC.readInput
 
     -- Parse
     let parsedInput = parse input
-    putStrLn $ "Parsed input: " ++ (AOC.truncateString $ show parsedInput)
+    putStrLn $ "Parsed input: " ++ AOC.truncateString (show parsedInput)
 
     -- Solve
     let numSquares predicate (x,y) =

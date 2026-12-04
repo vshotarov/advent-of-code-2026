@@ -7,12 +7,12 @@ import Data.Maybe (fromMaybe)
 
 main :: IO ()
 main = do
-    putStrLn $ "-- Solving day04 --"
+    putStrLn "-- Solving day04 --"
     input <- AOC.readInput
 
     -- Parse
     let parsedInput = lines input
-    putStrLn $ "Parsed input: " ++ (AOC.truncateString $ show parsedInput)
+    putStrLn $ "Parsed input: " ++ AOC.truncateString (show parsedInput)
 
     -- Solve
     let answer1 = sum $ map (length . decode) parsedInput

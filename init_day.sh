@@ -13,12 +13,12 @@ import qualified Common as AOC
 
 main :: IO ()
 main = do
-    putStrLn \$ \"-- Solving $name --\"
+    putStrLn \"-- Solving $name --\"
     input <- AOC.readInput
 
     -- Parse
     let parsedInput = parse input
-    putStrLn \$ \"Parsed input: \" ++ (AOC.truncateString $ show parsedInput)
+    putStrLn \$ \"Parsed input: \" ++ AOC.truncateString (show parsedInput)
 
     -- Solve
     let answer1 = \"not solved yet\"

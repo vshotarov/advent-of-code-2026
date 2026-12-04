@@ -5,12 +5,12 @@ import qualified Data.Map as M
 
 main :: IO ()
 main = do
-    putStrLn $ "-- Solving day01 --"
+    putStrLn "-- Solving day01 --"
     input <- AOC.readInput
 
     -- Parse
     let parsedInput = parse input
-    putStrLn $ "Parsed input: " ++ (AOC.truncateString $ show parsedInput)
+    putStrLn $ "Parsed input: " ++ AOC.truncateString (show parsedInput)
 
     -- Solve
     let takeEnd n xs = drop (length xs - n) xs

@@ -6,12 +6,12 @@ import Data.List (sortOn)
 
 main :: IO ()
 main = do
-    putStrLn $ "-- Solving day02 --"
+    putStrLn "-- Solving day02 --"
     input <- AOC.readInput
 
     -- Parse
     let parsedInput = toInts input
-    putStrLn $ "Parsed input: " ++ (AOC.truncateString $ show parsedInput)
+    putStrLn $ "Parsed input: " ++ AOC.truncateString (show parsedInput)
 
     -- Solve
     let answer1 = distanceTravelled parsedInput
