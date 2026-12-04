@@ -67,3 +67,19 @@ executable day03
                       -Wredundant-constraints
                       -Wpartial-fields
                       -Wunused-packages
+
+executable day04
+    main-is:          Main.hs
+    build-depends:    base
+                     ,Common
+                     ,split
+    hs-source-dirs:   day04
+    default-language: Haskell2010
+    ghc-options:      -Wall
+                      -Wcompat
+                      -Widentities
+                      -Wincomplete-uni-patterns
+                      -Wincomplete-record-updates
+                      -Wredundant-constraints
+                      -Wpartial-fields
+                      -Wunused-packages
