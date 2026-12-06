@@ -4,7 +4,7 @@ import qualified Common as AOC
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
 import Data.List.Split (splitOn)
-import Data.List (sortOn)
+import Data.List (sortOn, tails, zip3)
 
 main :: IO ()
 main = do
@@ -30,28 +30,21 @@ type Point = (Int,Int)
 type Grid = M.Map Light Point
 
 parse :: String -> Network
-parse input = foldr foldLine M.empty $ lines input
-  where foldLine x acc = foldr (insertBoth left) acc right'
-          where (left,right) = AOC.splitOnceOn "-" x
-                right' = splitOn "," right
-                insertBoth a b = M.insertWith (++) a [b] . M.insertWith (++) b [a]
+parse = M.fromListWith (++) . concatMap f . lines
+  where f ln = let (l,r) = AOC.mapTuple (splitOn ",") $ AOC.splitOnceOn "-" ln
+                in (head l,r):map (\rr -> (rr,l)) r
 
 toGrid :: Network -> Grid
-toGrid network = grid
-  where corners = case M.keys $ M.filter ((==2) . length) network of
-                    c@[_,_,_,_] -> c
-                    _ -> error "no 4 corners"
-        cornerPaths = [path network a b | (i,a) <- zip [1..] $ init corners, b <- drop i corners]
-        sortedCornerPaths = sortOn length cornerPaths
-        (sideLength,setA,side) = case sortedCornerPaths of
-                    (x:_) -> (length x, S.fromList x, x)
-                    _ -> error "no corner paths"
-        other = AOC.firstWhere (S.null . S.intersection setA . S.fromList) $ take 4 sortedCornerPaths
-        pa = path network (head side) (head other)
-        other' = if length pa /= sideLength then reverse other else other
-        grid = foldr (\(y,(ca,cb)) acc -> foldr (\(x,c) -> M.insert c (x,y))
-                                                acc $ zip [0..] $ path network ca cb)
-                     M.empty $ zip [0..] $ zip side other'
+toGrid network = M.fromList
+               $ [(c,(x,y)) | (y,ca,cb) <- zip3 [0..] side other,
+                              (x,c) <- zip [0..] $ path network ca cb]
+  where corners = M.keys $ M.filter ((==2) . length) network
+        (side:rest) = sortOn length [path network a b
+                                    | a:bs <- tails corners, b <- bs]
+        opposite = AOC.firstWhere
+                   (S.disjoint (S.fromList side) . S.fromList) rest
+        pa = path network (head side) (head opposite)
+        other = if length pa /= length side then reverse opposite else opposite
 
 part1 :: Grid -> Light
 part1 grid = fst . AOC.firstWhere ((==c) . snd) $ M.toList grid
@@ -72,12 +65,11 @@ part2 grid = grid' M.! "2026" -- "7"
         --goal = M.fromList [("1",(11,20)),("2",(10,22)),("3",(12,20))] :: Grid
         rotations = take 4 $ iterate rotate grid
         flipX = M.map (\(x,y) -> (-x,y))
-        flipY = M.map (\(x,y) -> (x,-y))
-        rotations' = rotations ++ map flipX rotations ++ map flipY rotations
+        rotations' = rotations ++ map flipX rotations
         aligned = map (align goal) rotations'
         sub (x,y) (x',y') = (x-x',y-y')
         align a b = let d = sub (a M.! "1") (b M.! "1") in offset d b
-        grid' = AOC.firstWhere ((==goal) . M.filterWithKey (\k _ -> M.member k goal)) aligned
+        grid' = AOC.firstWhere (goal `M.isSubmapOf`) aligned
 
 path :: Network -> Light -> Light -> [Light]
 path network from to = go S.empty [(from, [])]
