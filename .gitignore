@@ -4,4 +4,4 @@ dist-newstyle/
 AOC_COOKIE
 */*input*.txt
 LOG
-*.hs.bak
+*.hs.bak*
