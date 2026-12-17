@@ -196,3 +196,20 @@ executable day11
                       -Wredundant-constraints
                       -Wpartial-fields
                       -Wunused-packages
+
+executable day12
+    main-is:          Main.hs
+    build-depends:    base
+                     ,Common
+                     ,containers
+                     ,split
+    hs-source-dirs:   day12
+    default-language: Haskell2010
+    ghc-options:      -Wall
+                      -Wcompat
+                      -Widentities
+                      -Wincomplete-uni-patterns
+                      -Wincomplete-record-updates
+                      -Wredundant-constraints
+                      -Wpartial-fields
+                      -Wunused-packages
